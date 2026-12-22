@@ -23,6 +23,19 @@ app.get('/', (req, res) => {
   });
 });
 
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: 'ok',
+    uptime: process.uptime(),
+    database: mongoose.connection.readyState === 1
+      ? 'connected'
+      : 'disconnected',
+    timestamp: new Date().toISOString()
+  });
+});
+
+
 // Required on Render/Heroku-style hosts so req.ip, rate limiting and secure cookies work behind the proxy
 app.set('trust proxy', 1);
 
