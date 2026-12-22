@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-semibold text-ink;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.brand.500');
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: theme('colors.highlighter.300');
+    color: theme('colors.ink.DEFAULT');
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; }
+}
+
+@layer components {
+  /* ---------- buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-sm { @apply px-2.5 py-1.5 text-[13px]; }
+  .btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800; }
+  .btn-secondary { @apply border border-rule bg-white text-ink hover:bg-paper; }
+  .btn-ghost { @apply text-ink-soft hover:bg-brand-50 hover:text-ink; }
+  .btn-danger { @apply bg-margin-600 text-white hover:bg-margin-700; }
+
+  /* ---------- forms ---------- */
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
+  .input {
+    @apply block w-full rounded-md border border-rule bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25 disabled:bg-paper disabled:text-ink-muted;
+  }
+  .input-error { @apply border-margin-500 focus:border-margin-500 focus:ring-margin-500/25; }
+  .field-error { @apply mt-1 text-[13px] text-margin-600; }
+  .field-hint { @apply mt-1 text-[13px] text-ink-muted; }
+
+  /* ---------- surfaces ---------- */
+  .panel { @apply rounded-lg border border-rule bg-white; }
+
+  /* ---------- tables ---------- */
+  .table { @apply w-full text-left text-sm; }
+  .table thead th { @apply whitespace-nowrap border-b border-rule bg-paper px-4 py-2.5 text-xs font-semibold text-ink-muted; }
+  .table tbody td { @apply border-b border-rule px-4 py-3 align-middle; }
+  .table tbody tr:last-child td { @apply border-b-0; }
+  .table tbody tr:hover { @apply bg-paper/60; }
+
+  /* ---------- status badges ---------- */
+  .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold; }
+  .badge-green { @apply bg-emerald-50 text-emerald-700; }
+  .badge-amber { @apply bg-amber-50 text-amber-700; }
+  .badge-red { @apply bg-margin-50 text-margin-700; }
+  .badge-blue { @apply bg-brand-50 text-brand-700; }
+  .badge-gray { @apply bg-paper text-ink-muted; }
+
+  /* ---------- the one memorable surface: a ruled exercise-book page ---------- */
+  .notebook {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      rgba(255, 255, 255, 0.07) 39px,
+      rgba(255, 255, 255, 0.07) 40px
+    );
+    background-position: 0 24px;
+  }
+  .notebook::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 72px;
+    width: 1px;
+    background: theme('colors.margin.500');
+    opacity: 0.85;
+  }
+}

@@ -1,0 +1,28 @@
+# Render Blueprint: creates the API web service from this repository.
+# Dashboard: New > Blueprint > pick this repo. Render asks for the two values marked "sync: false".
+services:
+  - type: web
+    name: sms-api
+    runtime: node
+    plan: free            # free instances sleep after 15 minutes without traffic; use a paid plan for real use
+    # region: singapore   # optional: choose the region closest to your users (keep it close to your Atlas cluster)
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI          # your MongoDB Atlas connection string
+        sync: false
+      - key: CORS_ORIGIN        # your Vercel URL, e.g. https://my-school.vercel.app
+        sync: false
+      - key: JWT_SECRET         # generated for you (random, 256-bit)
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: JWT_COOKIE_EXPIRE
+        value: "7"
+      - key: SCHOOL_UTC_OFFSET_MINUTES   # minutes ahead of UTC (300 = UTC+5). Decides when "today" starts for attendance.
+        value: "300"
