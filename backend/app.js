@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -12,6 +13,15 @@ import ApiError from './utils/ApiError.js';
 import { getAllowedOrigins } from './config/env.js';
 
 const app = express();
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'School Management System API is running',
+    database: mongoose.connection.readyState === 1
+      ? 'connected'
+      : 'disconnected'
+  });
+});
 
 // Required on Render/Heroku-style hosts so req.ip, rate limiting and secure cookies work behind the proxy
 app.set('trust proxy', 1);
